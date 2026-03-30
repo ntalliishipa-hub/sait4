@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка Учителя Математики</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0f172a;
+            --accent: #38bdf8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Математический фон */
+        .math-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+                        url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Замените на URL с формулами */
+            opacity: 0.4;
+        }
+
+        /* Декоративные формулы (плавающие) */
+        .formula {
+            position: absolute;
+            color: var(--accent);
+            font-family: 'serif';
+            font-style: italic;
+            opacity: 0.2;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; margin-top: 150px; }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent);
+            margin-bottom: 20px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover { transform: scale(1.05); }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2rem; color: var(--accent); letter-spacing: 2px; }
+
+        /* Glass Cards */
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease-out;
+        }
+
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+        }
+
+        h2 { font-size: 2rem; margin-bottom: 25px; border-left: 5px solid var(--accent); padding-left: 15px; }
+
+        /* Grid Lists */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .item { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 15px; transition: 0.3s; }
+        .item:hover { background: rgba(255,255,255,0.08); }
+        .item strong { color: var(--accent); display: block; margin-bottom: 5px; }
+
+        /* Poll Section */
+        .poll-container { text-align: center; }
+        .poll-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .poll-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--text);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .poll-btn:hover { background: var(--accent); color: var(--primary-bg); font-weight: bold; }
+
+        /* Footer &
+
+
+t */
+        .footer { text-align: center; padding-bottom: 50px; }
+        .contact-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--primary-bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        max-width: 768px {
+            h1 { font-size: 2.2rem; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="math-bg"></div>
+    <!-- Плавающие формулы -->
+    <div class="formula" style="top: 10%; left: 5%; font-size: 24px;">e<sup>iπ</sup> + 1 = 0</div>
+    <div class="formula" style="top: 40%; right: 10%; font-size: 30px;">x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}</div>
+    <div class="formula" style="bottom: 15%; left: 15%; font-size: 22px;">∫ sin(x) dx</div>
+
+    <div class="container">
+        <header>
+            <p style="font-family: Courier New, monospace; font-size: 50px;  margin-top: 300px;"> Иванов Петр Иванович</p>
+            
+            <img src="11.png" alt="Учитель" class="profile-img">
+            <p class="subtitle">Учитель высшей категории | Математик</p>
+            <p style="font-family: Courier New, monospace; font-size: 35px; text-align: center; margin-top: 200px;">«Чистая математика — это своего рода поэзия логических идей» </p>
+            <p style="font-family: Courier New, monospace; font-size: 20px;  margin-top: 30px; margin-bottom: 500px;"> Альберт Эйнштейн</p>
+        </header>
+
+        <section id="about" class="card">
+            <h2>Обо мне</h2>
+            <p>Преподаю математику более 15 лет. Верю, что математика — это не просто цифры, а музыка разума. Моя цель — научить детей видеть логику и красоту в каждой задаче, готовя их к вызовам современного мира.</p>
+        </section>
+
+        <section id="achievements" class="card">
+            <h2>Достижения и Награды</h2>
+            <div class="grid">
+                <div class="item">
+                    <strong>Победитель конкурса</strong>
+                    «Учитель года» в номинации «Инновации».
+                </div>
+                <div class="item">
+                    <strong>Медаль</strong>
+                    За вклад в развитие математического образования.
+                </div>
+                <div class="item">
+                    <strong>Результаты ЕГЭ</strong>
+                    Средний балл моих учеников — 88 б. за последние 3 года.
+                </div>
+                <div class="item">
+                    <strong>Трансляция опыта</strong>
+                    Публикации в педагогических изданиях.
+                </div>
+                <div class="item">
+                    <strong>Инновационная деятельность</strong>
+                    Внедрение новых методов обучения.
+                </div>
+                <div class="item">
+                    <strong>Высокие результаты обучения</strong>
+                    Победители и призеры олимпиад.
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="card">
+            <h2>Курсы повышения квалификации</h2>
+            <div class="grid">
+                <div class="item"><strong>МГУ (2023)</strong>Методика подготовки к олимпиадам высшего уровня.</div>
+                <div class="item"><strong>Нейро (2022)</strong>Использование нейросетей в обучении математике.</div>
+                <div class="item"><strong>Сириус (2021)</strong>Углубленное изучение теории вероятностей.</div>
+            </div>
+        </section>
+
+        <section id="my-class" class="card">
+            <h2>Мой класс</h2>
+            <p>Классный руководитель 11 "А" класса. Вместе мы не только решаем задачи, но и путешествуем, создаем научные проекты и побеждаем в спортивных соревнованиях. Наш девиз: "В единстве — сила, в знаниях — свобода!"</p>
+        </section>
+
+        <section id="poll" class="card poll-container">
+            <h2>Интерактив</h2>
+            <p>Какая область математики кажется вам самой интересной?</p>
+            <div class="poll-options">
+                <button class="poll-btn" onclick="vote('Алгебра')">Алгебра</button>
+                <button class="poll-btn" onclick="vote('Геометрия')">Геометрия</button>
+                <button class="poll-btn" onclick="vote('Тригонометрия')">Тригонометрия</button>
+                <button class="poll-btn" onclick="vote('Теория вероятностей')">Теория вероятностей</button>
+            </div>
+            <p id="poll-result" style="margin-top: 15px; color: var(--accent);"></p>
+        </section>
+
+        <div class="footer">
+            <a href="ntallii@.mail.ru" class="contact-link">Написать мне на почту</a>
+            <p style="margin-top: 30px; opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Учитель Математики.</p>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления при скролле
+        const sections = document.querySelectorAll('section');
+        const observerOptions = { threshold: 0.1 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Логика опроса
+        function vote(option) {
+            const result = document.getElementById('poll-result');
+            result.innerText = `Спасибо за голос! Большинство также выбирает ${option}.`;
+
+            // Отключаем кнопки после голосования
+            document.querySelectorAll('.poll-btn').forEach(btn => btn.style.display = 'none');
+        }
+    </script>
+</body>
+</html> Contac
